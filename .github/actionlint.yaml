@@ -1,4 +1,4 @@
 self-hosted-runner:
   labels:
     - ski-kvm-public-pr
-    - ski-kvm-public-tests-large
+    - ski-kvm-public-shell-medium
