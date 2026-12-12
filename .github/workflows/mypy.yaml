@@ -2,7 +2,9 @@ name: MyPy
 
 on:
   push:
-    branches: ['**']
+    branches:
+      - "**"
+      - "!master"
   pull_request:
     paths:
       - "**.py"
@@ -78,5 +80,7 @@ jobs:
         run: mypy
 
       - name: Test the startup guard without a chain connection
-        if: github.event_name == 'push'
+        if: >-
+          github.event_name == 'push' ||
+          (github.event_name == 'pull_request' && runner.os == 'Linux' && matrix.pyversion == '3.12')
         run: python -m pytest --noconftest tests/test_dank_import_guard.py
