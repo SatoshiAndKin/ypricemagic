@@ -451,7 +451,7 @@ def test_indexed_range_respects_provider_and_explicit_limits(
 
 
 @run_async_test
-@pytest.mark.parametrize("kind", ["http400", "rpc_timeout"])
+@pytest.mark.parametrize("kind", ["http400", "rpc_timeout", "reth_range"])
 async def test_log_range_error_reaches_splitter_without_batch_retry(
     monkeypatch: Any, kind: str
 ) -> None:
@@ -476,7 +476,18 @@ async def test_log_range_error_reaches_splitter_without_batch_retry(
                     "error": (
                         {"code": 400, "message": "invalid block range given"}
                         if kind == "http400"
-                        else {"code": -32002, "message": "request timed out"}
+                        else (
+                            {
+                                "code": -32602,
+                                "message": (
+                                    f"Logs request reads {end - start + 1} blocks without the log index, "
+                                    "over the maximum of 10000 per request. Use a narrower "
+                                    "fromBlock/toBlock range or increase Receipt.MaxBlockDepth."
+                                ),
+                            }
+                            if kind == "reth_range"
+                            else {"code": -32002, "message": "request timed out"}
+                        )
                     ),
                 },
                 status=400 if kind == "http400" else 200,
