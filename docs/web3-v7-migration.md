@@ -12,15 +12,15 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `af682ea183e390c6e9d8ef3da36b380bab61b318` |
-| Brownie | `30b596442b61b70ea2a059694a8317ef10369062` |
-| evmspec | `39f5ab5579f28d1eb95259b38d07feddd258fe5e` |
-| cchecksum | `fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44` |
+| dank-mids | `b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4` |
+| Brownie | `87083f05384be4412d81f2cbdb5fee9d78497af7` |
+| evmspec | `6d3ccd63e47a628048f59af1d96707ca348dac2d` |
+| cchecksum | `db250015a3592de0fb709cc1d8089b21cd9afb6b` |
 | mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 
 Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
-The cchecksum backport owns its normalization buffer through scalar/bulk conversion
-while retaining the ABI stack's 0.4.4 requirement. Evmspec retains optional
+Cchecksum 0.6.0 includes the buffer ownership fix for scalar and bulk conversion.
+Evmspec retains optional
 transaction `blockTimestamp` and replaces unavailable isolated-build requirements.
 Python 3.11–3.13 Linux ARM64 constraint files record the immutable native graph.
 

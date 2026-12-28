@@ -2,16 +2,16 @@ aiosqlite @ git+https://github.com/SatoshiAndKin/aiosqlite.git@b8265cce6f09bcc80
 asyncpg>=0.31,<0.32
 bobs_lazy_logging==0.0.5
 cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@10be25afe46afb32c8135db4d1b8e2d94431b9c1
-cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44
+cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
 checksum_dict>=2.1.9,<3
 click==8.5.0
-dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@af682ea183e390c6e9d8ef3da36b380bab61b318
-eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@30b596442b61b70ea2a059694a8317ef10369062
+dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4
+eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@87083f05384be4412d81f2cbdb5fee9d78497af7
 eth_retry>=0.2.1
-evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@39f5ab5579f28d1eb95259b38d07feddd258fe5e
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6d3ccd63e47a628048f59af1d96707ca348dac2d
 ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@5e904b27249000b918a0f0662df9abdfda103fdd
-faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@104e73f3e3ce9136c0be0080795b4fd94a386a96
-faster-eth-utils
+faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59
+faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b
 inflection>=0.1,<0.6
 joblib>=1.0.1
 multicall>=0.8.2
