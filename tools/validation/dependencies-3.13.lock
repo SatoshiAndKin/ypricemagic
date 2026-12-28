@@ -18,7 +18,7 @@ bobs-lazy-logging==0.0.5
 cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@10be25afe46afb32c8135db4d1b8e2d94431b9c1
 cachetools==6.2.6
 cbor2==5.9.0
-cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44
+cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@677d529145ed4429d7b4d9b753c268ad4029c0f1
 certifi==2026.10.23
 charset-normalizer==3.5.2
 checksum-dict==2.1.16
@@ -26,27 +26,27 @@ ckzg==2.1.8
 click==8.5.0
 cloudpickle==3.1.2
 cytoolz==1.2.0
-dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@23bdcf28abf5a19d55d741f5750a2599ab27fa88
+dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad
 dictstruct==0.0.9
 eip712==0.3.3
 eth-abi==5.2.0
 eth-account==0.13.7
-eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@3acc549fc255cd0d8307b2d767d8f31b8aba48fb
-eth-event==1.4.10
+eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@fba2d3c72c2e0cdb7636089bf5b6894382d67f3e
+eth-event @ git+https://github.com/SatoshiAndKin/eth-event.git@d83f0afd6d57001ec73de85a292bb2c47536bb00
 eth-hash==0.8.0
 eth-keyfile==0.8.1
 eth-keys==0.8.0
 eth-pydantic-types==0.2.7
-eth-retry==0.3.7
+eth-retry==0.3.8
 eth-rlp==3.0.0
 eth-typing==5.2.1
 eth-utils==5.3.1
-evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@ffd7e2cc096bbfa79dd15d0f0ee0c65f0382c303
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6b075d11b31d25ae85afb2867ac75be3657390fc
 execnet==2.1.2
 ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@5e904b27249000b918a0f0662df9abdfda103fdd
-faster-eth-abi==5.2.30
-faster-eth-utils==5.3.28
-faster-hexbytes==1.3.8
+faster-eth-abi==5.2.32
+faster-eth-utils==5.3.30
+faster-hexbytes==1.3.10
 frozenlist==1.8.0
 hexbytes==1.3.1
 hypothesis==6.27.3

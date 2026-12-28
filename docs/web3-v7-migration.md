@@ -12,15 +12,16 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0` |
-| Brownie | `7e529be8dfc1afa7bda2d6660c8a11c59a653a6e` |
-| evmspec | `31c8540a14228ca49c77c19d565a6aaee3d0079f` |
-| cchecksum | `fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44` |
+| dank-mids | `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad` |
+| Brownie | `fba2d3c72c2e0cdb7636089bf5b6894382d67f3e` |
+| eth-event | `d83f0afd6d57001ec73de85a292bb2c47536bb00` |
+| evmspec | `6b075d11b31d25ae85afb2867ac75be3657390fc` |
+| cchecksum | `677d529145ed4429d7b4d9b753c268ad4029c0f1` |
 | mypy/mypyc | `18a37e099bba69872e38adaee3319c125c97048e` |
 
 Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
 The cchecksum backport owns its normalization buffer through scalar/bulk conversion
-while retaining the ABI stack's 0.4.4 requirement. Evmspec retains optional
+while retaining the ABI stack's 0.4.6 requirement. Evmspec retains optional
 transaction `blockTimestamp` and replaces unavailable isolated-build requirements.
 Python 3.11–3.13 Linux ARM64 constraint files record the immutable native graph.
 
@@ -89,10 +90,10 @@ quota exhaustion. The SDK and original pricing/server migration PRs have been
 merged. This follow-up does not deploy the applications; original draft branches
 remain available.
 
-## Merged SDK dependency
+## Pinned SDK dependency
 
 Build requirements, runtime requirements and Python 3.11–3.13 native constraints
-now use merged dank-mids master `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0`.
+use dank-mids revision `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad`.
 This retains the reviewed synchronization and hash-header RPC error repair,
 preserving provider error code, message, arbitrary data and request context.
 Current pricing master, including the merged concurrent event-query repair,
