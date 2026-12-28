@@ -12,10 +12,10 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `1f670366fa53a2e6c56a6a7296d25d35b815bd7a` |
+| dank-mids | `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad` |
 | Brownie | `fba2d3c72c2e0cdb7636089bf5b6894382d67f3e` |
 | eth-event | `d83f0afd6d57001ec73de85a292bb2c47536bb00` |
-| evmspec | `ffd7e2cc096bbfa79dd15d0f0ee0c65f0382c303` |
+| evmspec | `6b075d11b31d25ae85afb2867ac75be3657390fc` |
 | cchecksum | `677d529145ed4429d7b4d9b753c268ad4029c0f1` |
 | mypy/mypyc | `18a37e099bba69872e38adaee3319c125c97048e` |
 
@@ -93,7 +93,7 @@ remain available.
 ## Pinned SDK dependency
 
 Build requirements, runtime requirements and Python 3.11–3.13 native constraints
-use dank-mids revision `1f670366fa53a2e6c56a6a7296d25d35b815bd7a`.
+use dank-mids revision `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad`.
 This retains the reviewed synchronization and hash-header RPC error repair,
 preserving provider error code, message, arbitrary data and request context.
 Current pricing master, including the merged concurrent event-query repair,
