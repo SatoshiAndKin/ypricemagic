@@ -5,7 +5,7 @@ cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@10be25afe46afb32c81
 cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44
 checksum_dict>=2.1.9,<3
 click==8.5.0
-dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@867fee773aac436a1f1dc0ec1642418b8e61e219
+dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@23bdcf28abf5a19d55d741f5750a2599ab27fa88
 eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@3acc549fc255cd0d8307b2d767d8f31b8aba48fb
 eth_retry>=0.2.1
 evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@ffd7e2cc096bbfa79dd15d0f0ee0c65f0382c303
