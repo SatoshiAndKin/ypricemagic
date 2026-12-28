@@ -20,3 +20,11 @@ jobs:
     uses: SatoshiAndKin/ypricemagic/.github/workflows/renovate-upstream-reviewed-linux.yml@33150291f0d8585c39fcb1e330cd11d9bc704af7
     with:
       dry-run: ${{ github.event_name == 'workflow_dispatch' }}
+
+  test:
+    needs: renovate
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/offline-tests.yml
