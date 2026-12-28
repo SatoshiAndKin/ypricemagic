@@ -1,0 +1,53 @@
+name: Offline tests
+
+on:
+  pull_request:
+    branches: [master]
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # The scheduled Renovate run uses GITHUB_TOKEN. Its PR event can require approval.
+      - name: Find the upstream PR after Renovate
+        if: github.event_name == 'schedule'
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=master&head=${GITHUB_REPOSITORY_OWNER}:renovate/ypricemagic-5.x" \
+            --jq '.[0] | select(.user.login == "github-actions[bot]") | .number')
+          if [[ -n "$pr" ]]; then
+            echo "ref=refs/pull/$pr/merge" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
+        with:
+          ref: ${{ steps.upstream.outputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: tools/validation/dependencies-3.12.lock
+
+      - name: Build and test
+        if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
+        run: |
+          uv pip install --system -r tools/validation/dependencies-3.12.lock
+          python -m pip install --no-deps --no-build-isolation -e .
+          python -m pytest --noconftest tests/test_dank_import_guard.py tests/test_cachebox.py tools/validation/test_runner.py
