@@ -1,5 +1,6 @@
 import logging
 from decimal import Decimal
+from typing import cast
 
 import a_sync
 from a_sync import cgather
@@ -102,4 +103,7 @@ async def get_price(
         WeiBalance.value_usd.sum(balances, sync=False),
         ERC20(token_address, asynchronous=True).total_supply_readable(block, sync=False),
     )
+    tvl = cast(Decimal, tvl)
+    total_supply = cast(float, total_supply)
+
     return UsdPrice(tvl / Decimal(total_supply))

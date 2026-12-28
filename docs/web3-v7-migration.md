@@ -12,15 +12,15 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0` |
-| Brownie | `7e529be8dfc1afa7bda2d6660c8a11c59a653a6e` |
-| evmspec | `31c8540a14228ca49c77c19d565a6aaee3d0079f` |
-| cchecksum | `fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44` |
-| mypy/mypyc | `18a37e099bba69872e38adaee3319c125c97048e` |
+| dank-mids | `b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4` |
+| Brownie | `87083f05384be4412d81f2cbdb5fee9d78497af7` |
+| evmspec | `6d3ccd63e47a628048f59af1d96707ca348dac2d` |
+| cchecksum | `db250015a3592de0fb709cc1d8089b21cd9afb6b` |
+| mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 
 Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
-The cchecksum backport owns its normalization buffer through scalar/bulk conversion
-while retaining the ABI stack's 0.4.4 requirement. Evmspec retains optional
+Cchecksum 0.6.0 includes the buffer ownership fix for scalar and bulk conversion.
+Evmspec retains optional
 transaction `blockTimestamp` and replaces unavailable isolated-build requirements.
 Python 3.11–3.13 Linux ARM64 constraint files record the immutable native graph.
 

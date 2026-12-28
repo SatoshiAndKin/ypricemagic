@@ -175,7 +175,7 @@ def get_block_at_timestamp(timestamp: datetime) -> BlockNumber | None:
         - :class:`BlockAtTimestamp`
     """
     if entity := BlockAtTimestamp.get(chainid=CHAINID, timestamp=timestamp):
-        block = entity.block
+        block: int = entity.block
         _logger_debug("found block %s for %s in ydb", block, timestamp)
         return BlockNumber(block)
     return None

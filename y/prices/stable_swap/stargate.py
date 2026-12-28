@@ -226,7 +226,7 @@ class StargatePool(ERC20):
         ratio = Decimal(amount_ld) / Decimal(cast(int, underlying_scale))
         return derive_price(
             self.address,
-            ratio * Decimal(float(cast(PriceResult, underlying_price))),
+            ratio * Decimal(float(underlying_price)),
             f"Stargate {self.address} via amountLPtoLD",
             underlying_price,
         )

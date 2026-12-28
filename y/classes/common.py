@@ -715,7 +715,6 @@ class WeiBalance(a_sync.ASyncGenericBase):
     def __radd__(self, __o: Union["WeiBalance", Literal[0]]) -> "WeiBalance":
         if __o == 0:
             return self
-        __o = cast(WeiBalance, __o)
         try:
             if self.token != __o.token:
                 raise ValueError(

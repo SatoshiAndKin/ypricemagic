@@ -504,7 +504,7 @@ class LogCache(DiskCache[Log, LogCacheInfo]):
                 row for row in LogCacheRange if row.chain == chain and row.address.lower() in scopes
             )
         )
-        migrated = {(row.address.lower(), row.topics) for row in modern}
+        migrated: set[tuple[str, bytes]] = {(row.address.lower(), row.topics) for row in modern}
         legacy: list[LogCacheInfo] = [
             row
             for row in select(
@@ -625,7 +625,7 @@ class LogCache(DiskCache[Log, LogCacheInfo]):
     def _factory_query(self, from_block: int, to_block: int) -> "Query[Any, Any]":
         from y._db.utils import utils as db
 
-        chain_id = db.get_chain(sync=True).id
+        chain_id: int = db.get_chain(sync=True).id
         generator: Iterable[FactoryLog] = (
             row
             for row in FactoryLog
@@ -637,8 +637,10 @@ class LogCache(DiskCache[Log, LogCacheInfo]):
             generator = (row for row in generator if row.address in addresses)
         for i in range(4):
             generator = self._wrap_factory_topic(generator, f"topic{i}")
-        raw = select((row.block, row.log_index, row.txhash, row.raw) for row in generator)
-        return raw.order_by(1, 2, 3)
+        raw: Query[Any, Any] = select(
+            (row.block, row.log_index, row.txhash, row.raw) for row in generator
+        )
+        return cast("Query[Any, Any]", raw.order_by(1, 2, 3))
 
     def _wrap_factory_topic(
         self, generator: Iterable[FactoryLog], field: str
@@ -680,7 +682,7 @@ class LogCache(DiskCache[Log, LogCacheInfo]):
         for topic in [f"topic{i}" for i in range(4)]:
             generator = self._wrap_query_with_topic(generator, topic)
 
-        query = (
+        query: Query[tuple[int, str, int, bytes], tuple[int, str, int, bytes]] = (
             # Project the body with its ordering keys. Fetching Log entities would
             # leave their lazy raw fields unloaded and issue one query per event.
             select((log.block.number, log.tx.hash, log.log_index, log.raw) for log in generator)
