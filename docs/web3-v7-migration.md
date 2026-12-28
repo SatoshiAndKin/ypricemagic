@@ -12,11 +12,11 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0` |
-| Brownie | `7e529be8dfc1afa7bda2d6660c8a11c59a653a6e` |
-| evmspec | `31c8540a14228ca49c77c19d565a6aaee3d0079f` |
+| dank-mids | `af682ea183e390c6e9d8ef3da36b380bab61b318` |
+| Brownie | `30b596442b61b70ea2a059694a8317ef10369062` |
+| evmspec | `39f5ab5579f28d1eb95259b38d07feddd258fe5e` |
 | cchecksum | `fff7e1fe87f4679ec96de1cebb1cdd8f5e94be44` |
-| mypy/mypyc | `18a37e099bba69872e38adaee3319c125c97048e` |
+| mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 
 Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
 The cchecksum backport owns its normalization buffer through scalar/bulk conversion

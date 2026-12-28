@@ -153,18 +153,16 @@ class TraceCache(DiskCache[TraceData, TraceCacheInfo]):
         """
         from y._db.utils import utils as db
 
-        return [
-            msgspec.json.decode(trace)
-            for trace in pony.orm.select(
-                trace.raw
-                for trace in Trace
-                if trace.block.chain == db.get_chain(sync=True)
-                and (not self.from_addresses or trace.from_address in self.from_addresses)
-                and (not self.to_addresses or trace.to_address in self.to_addresses)
-                and trace.block.number >= from_block
-                and trace.block.number <= to_block
-            )
-        ]
+        rows: Iterable[bytes] = pony.orm.select(
+            trace.raw
+            for trace in Trace
+            if trace.block.chain == db.get_chain(sync=True)
+            and (not self.from_addresses or trace.from_address in self.from_addresses)
+            and (not self.to_addresses or trace.to_address in self.to_addresses)
+            and trace.block.number >= from_block
+            and trace.block.number <= to_block
+        )
+        return [msgspec.json.decode(row) for row in rows]
 
     def _set_metadata(self, from_block: int, done_thru: int) -> None:
         """Set cache metadata for a block range.

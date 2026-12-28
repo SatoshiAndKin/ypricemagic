@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import cast
 
 from a_sync import a_sync, cgather
 from eth_typing import ChecksumAddress
@@ -66,13 +67,15 @@ async def get_price(
     See Also:
         - :func:`is_basketdao_index` for checking if a token is a BasketDAO token.
     """
-    balances, total_supply = await cgather(
+    assets, total_supply = await cgather(
         Call(address, "getAssetsAndBalances()(address[],uint[])", block_id=block),
         ERC20(address, asynchronous=True).total_supply_readable(block=block, sync=False),
     )
+    assets = cast(tuple[list[str], list[int]], assets)
+    total_supply = cast(float, total_supply)
+
     balances = (
-        WeiBalance(balance, token, block, skip_cache=skip_cache)
-        for token, balance in zip(balances[0], balances[1])
+        WeiBalance(balance, token, block, skip_cache=skip_cache) for token, balance in zip(*assets)
     )
     tvl = await WeiBalance.value_usd.sum(balances, sync=False)
     return UsdPrice(tvl / Decimal(total_supply))

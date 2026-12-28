@@ -100,7 +100,7 @@ def Contract_erc20(address: AnyAddressType) -> "Contract":
         'Dai Stablecoin'
     """
     address = convert.to_address(address)
-    return cast(Contract, Contract.from_abi("ERC20", address, ERC20ABI))
+    return Contract.from_abi("ERC20", address, ERC20ABI)
 
 
 def Contract_with_erc20_fallback(address: AnyAddressType) -> "Contract":
@@ -119,10 +119,10 @@ def Contract_with_erc20_fallback(address: AnyAddressType) -> "Contract":
         'DAI'
     """
     if isinstance(address, Contract):
-        return cast(Contract, address)
+        return address
     address = convert.to_address(address)
     try:
-        return cast(Contract, Contract(address))
+        return Contract(address)
     except ContractNotVerified:
         return Contract_erc20(address)
 
@@ -628,7 +628,7 @@ class Contract(DankContract, metaclass=ChecksumAddressSingletonMeta):
         else:
             loop = get_running_loop()
             pop_at = loop.time() + cache_ttl
-            popper = cast(TimerHandle, contract._ttl_cache_popper)
+            popper = contract._ttl_cache_popper
             if pop_at > popper.when():
                 setattr(popper, "_when", pop_at)
                 # NOTE: keeping this code around, I don't think the current (faster) implementation

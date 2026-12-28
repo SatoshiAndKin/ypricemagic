@@ -82,14 +82,6 @@ typedef struct tuple_T8OOOOOOOO {
 } tuple_T8OOOOOOOO;
 #endif
 
-#ifndef MYPYC_DECLARED_tuple_T2OI
-#define MYPYC_DECLARED_tuple_T2OI
-typedef struct tuple_T2OI {
-    PyObject *f0;
-    CPyTagged f1;
-} tuple_T2OI;
-#endif
-
 #ifndef MYPYC_DECLARED_tuple_T6OOOOOO
 #define MYPYC_DECLARED_tuple_T6OOOOOO
 typedef struct tuple_T6OOOOOO {
@@ -105,139 +97,103 @@ typedef struct tuple_T6OOOOOO {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *__filename;
-    PyObject *__db;
-    char __connected;
-    PyObject *__execute;
+    PyObject *m__filename;
+    PyObject *m__db;
+    char m__connected;
+    PyObject *m__execute;
 } y____db___brownie___AsyncCursorObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__self;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_generator_attribute__db;
-    PyObject *___mypyc_temp__0;
-    PyObject *___mypyc_temp__1;
-    char ___mypyc_temp__2;
-    PyObject *___mypyc_temp__3;
-    tuple_T3OOO ___mypyc_temp__4;
-    PyObject *___mypyc_temp__5;
-    PyObject *___mypyc_temp__6;
-    tuple_T3OOO ___mypyc_temp__7;
-    tuple_T3OOO ___mypyc_temp__8;
-    PyObject *___mypyc_temp__9;
-    tuple_T3OOO ___mypyc_temp__10;
-    PyObject *___mypyc_temp__11;
-    tuple_T3OOO ___mypyc_temp__12;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__self;
+    int32_t m___mypyc_next_label__;
+    char m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_0;
+    PyObject *m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_1;
+    PyObject *m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_2;
+    PyObject *m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_3;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_4;
+    PyObject *m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_5;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_6;
+    PyObject *m___mypyc_temp__3_y____db___brownie___connect_AsyncCursor_gen_7;
+    PyObject *m___mypyc_temp__2_y____db___brownie___connect_AsyncCursor_gen_0;
+    PyObject *m___mypyc_temp__2_y____db___brownie___connect_AsyncCursor_gen_1;
 } y____db___brownie___connect_AsyncCursor_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__self;
-    PyObject *___mypyc_generator_attribute__table;
-    PyObject *___mypyc_generator_attribute__values;
-    int32_t ___mypyc_next_label__;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__self;
+    PyObject *m___mypyc_generator_frame_attribute__table;
+    PyObject *m___mypyc_generator_frame_attribute__values;
+    int32_t m___mypyc_next_label__;
 } y____db___brownie___insert_AsyncCursor_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__self;
-    PyObject *___mypyc_generator_attribute__cmd;
-    PyObject *___mypyc_generator_attribute__args;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__13;
-    tuple_T3OOO ___mypyc_temp__14;
-    PyObject *___mypyc_temp__15;
-    PyObject *___mypyc_temp__16;
-    char ___mypyc_temp__17;
-    PyObject *___mypyc_temp__18;
-    tuple_T3OOO ___mypyc_temp__19;
-    PyObject *___mypyc_generator_attribute__execute;
-    PyObject *___mypyc_temp__20;
-    PyObject *___mypyc_temp__21;
-    char ___mypyc_temp__22;
-    PyObject *___mypyc_temp__23;
-    tuple_T3OOO ___mypyc_temp__24;
-    PyObject *___mypyc_generator_attribute__cursor;
-    PyObject *___mypyc_temp__25;
-    tuple_T3OOO ___mypyc_temp__26;
-    PyObject *___mypyc_generator_attribute__row;
-    PyObject *___mypyc_temp__27;
-    PyObject *___mypyc_temp__28;
-    PyObject *___mypyc_temp__29;
-    PyObject *___mypyc_temp__30;
-    PyObject *___mypyc_generator_attribute__i;
-    tuple_T3OOO ___mypyc_temp__31;
-    PyObject *___mypyc_temp__32;
-    tuple_T3OOO ___mypyc_temp__33;
-    PyObject *___mypyc_temp__34;
-    tuple_T3OOO ___mypyc_temp__35;
-    PyObject *___mypyc_temp__36;
-    tuple_T3OOO ___mypyc_temp__37;
-    PyObject *___mypyc_temp__38;
-    tuple_T3OOO ___mypyc_temp__39;
-    PyObject *___mypyc_temp__40;
-    tuple_T3OOO ___mypyc_temp__41;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__self;
+    PyObject *m___mypyc_generator_frame_attribute__cmd;
+    PyObject *m___mypyc_generator_frame_attribute__args;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_0;
+    char m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_1;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_2;
+    char m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_3;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_4;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_5;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_6;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_7;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_8;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_9;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_10;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_11;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_12;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_13;
+    tuple_T3OOO m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_14;
+    PyObject *m___mypyc_temp__3_y____db___brownie___fetchone_AsyncCursor_gen_15;
+    PyObject *m___mypyc_temp__2_y____db___brownie___fetchone_AsyncCursor_gen_0;
+    PyObject *m___mypyc_temp__2_y____db___brownie___fetchone_AsyncCursor_gen_1;
+    PyObject *m___mypyc_temp__2_y____db___brownie___fetchone_AsyncCursor_gen_2;
+    PyObject *m___mypyc_temp__2_y____db___brownie___fetchone_AsyncCursor_gen_3;
 } y____db___brownie___fetchone_AsyncCursor_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__address;
-    PyObject *___mypyc_generator_attribute__alias;
-    PyObject *___mypyc_generator_attribute__skip_source_keys;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_generator_attribute__where_clause;
-    PyObject *___mypyc_temp__42;
-    tuple_T3OOO ___mypyc_temp__43;
-    PyObject *___mypyc_generator_attribute__row;
-    tuple_T3OOO ___mypyc_temp__44;
-    PyObject *___mypyc_generator_attribute__build_json;
-    PyObject *___mypyc_generator_attribute__path_map;
-    PyObject *___mypyc_temp__45;
-    PyObject *___mypyc_temp__46;
-    CPyTagged ___mypyc_temp__47;
-    int64_t ___mypyc_temp__48;
-    PyObject *___mypyc_temp__49;
-    PyObject *___mypyc_generator_attribute__val;
-    PyObject *___mypyc_generator_attribute__source_key;
-    PyObject *___mypyc_temp__50;
-    tuple_T3OOO ___mypyc_temp__51;
-    PyObject *___mypyc_generator_attribute__sources;
-    PyObject *___mypyc_temp__52;
-    PyObject *___mypyc_temp__53;
-    CPyTagged ___mypyc_temp__54;
-    int64_t ___mypyc_temp__55;
-    PyObject *___mypyc_temp__56;
-    PyObject *___mypyc_generator_attribute__k;
-    PyObject *___mypyc_generator_attribute__v;
-    PyObject *___mypyc_generator_attribute__pc_map;
-    PyObject *___mypyc_temp__57;
-    PyObject *___mypyc_temp__58;
-    CPyTagged ___mypyc_temp__59;
-    int64_t ___mypyc_temp__60;
-    PyObject *___mypyc_temp__61;
-    PyObject *___mypyc_generator_attribute__key;
-    PyObject *___mypyc_temp__2_0;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__address;
+    PyObject *m___mypyc_generator_frame_attribute__alias;
+    PyObject *m___mypyc_generator_frame_attribute__skip_source_keys;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_generator_frame_attribute__where_clause;
+    PyObject *m___mypyc_temp__3_y____db___brownie____get_deployment_gen_1;
+    PyObject *m___mypyc_generator_frame_attribute__build_json;
+    PyObject *m___mypyc_generator_frame_attribute__path_map;
+    CPyTagged m___mypyc_temp__3_y____db___brownie____get_deployment_gen_4;
+    PyObject *m___mypyc_generator_frame_attribute__source_key;
+    PyObject *m___mypyc_temp__3_y____db___brownie____get_deployment_gen_6;
+    PyObject *m___mypyc_temp__2_y____db___brownie____get_deployment_gen_0;
+    int64_t m___mypyc_temp__2_y____db___brownie____get_deployment_gen_1;
+    PyObject *m___mypyc_temp__2_y____db___brownie____get_deployment_gen_2;
 } y____db___brownie____get_deployment_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__hashval;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__62;
-    tuple_T3OOO ___mypyc_temp__63;
-    PyObject *___mypyc_generator_attribute__row;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__hashval;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y____db___brownie_____fetch_source_for_hash_gen_0;
 } y____db___brownie_____fetch_source_for_hash_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_self__;
+    PyObject *m___mypyc_self__;
     PyObject *_callable;
     PyObject *_retry_locked_wrap;
 } y____db___decorators___retry_locked_envObject;
@@ -245,14 +201,14 @@ typedef struct {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
+    PyObject *m___mypyc_env__;
     vectorcallfunc vectorcall;
-    PyObject *___mypyc_env__;
 } y____db___decorators___retry_locked_wrap_retry_locked_objObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_self__;
+    PyObject *m___mypyc_self__;
     PyObject *_name;
     PyObject *_arg_names;
     PyObject *_result_count_deco;
@@ -261,39 +217,34 @@ typedef struct {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_self__;
-    PyObject *___mypyc_env__;
+    PyObject *m___mypyc_self__;
+    PyObject *m___mypyc_env__;
     PyObject *_fn;
     PyObject *_result_count_wrap;
-    PyObject *_name;
-    PyObject *_arg_names;
-    PyObject *_result_count_deco;
 } y____db___decorators___result_count_deco_log_result_count_envObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
+    PyObject *m___mypyc_env__;
     vectorcallfunc vectorcall;
-    PyObject *___mypyc_env__;
 } y____db___decorators___result_count_deco_log_result_count_objObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
+    PyObject *m___mypyc_env__;
     vectorcallfunc vectorcall;
-    PyObject *___mypyc_env__;
 } y____db___decorators___result_count_wrap_log_result_count_result_count_deco_objObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__address;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_generator_attribute__normalized;
-    PyObject *___mypyc_generator_attribute__cached;
-    PyObject *___mypyc_temp__0;
-    tuple_T3OOO ___mypyc_temp__1;
-    PyObject *___mypyc_generator_attribute__checksummed;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__address;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_generator_frame_attribute__normalized;
+    PyObject *m___mypyc_temp__3_y___convert___to_address_async_gen_1;
 } y___convert___to_address_async_genObject;
 
 typedef struct {
@@ -389,11 +340,10 @@ typedef struct {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__extra_context;
-    char ___mypyc_generator_attribute__after;
-    int32_t ___mypyc_next_label__;
-    tuple_T3OOO ___mypyc_temp__0;
-    PyObject *___mypyc_generator_attribute__e;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__extra_context;
+    char m___mypyc_generator_frame_attribute__after;
+    int32_t m___mypyc_next_label__;
 } y___exceptions___reraise_excs_with_extra_context_genObject;
 
 typedef struct {
@@ -417,105 +367,70 @@ typedef struct {
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__token_address;
-    PyObject *___mypyc_generator_attribute__block;
-    PyObject *___mypyc_generator_attribute__price;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__0;
-    tuple_T3OOO ___mypyc_temp__1;
-    tuple_T3OOO ___mypyc_temp__2;
-    PyObject *___mypyc_generator_attribute__price_readable;
-    tuple_T3OOO ___mypyc_temp__3;
-    PyObject *___mypyc_temp__4;
-    tuple_T3OOO ___mypyc_temp__5;
-    PyObject *___mypyc_generator_attribute__symbol;
-    tuple_T3OOO ___mypyc_temp__6;
-    PyObject *___mypyc_generator_attribute__msg;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__token_address;
+    PyObject *m___mypyc_generator_frame_attribute__block;
+    PyObject *m___mypyc_generator_frame_attribute__price;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check___sense_check_gen_0;
+    PyObject *m___mypyc_generator_frame_attribute__price_readable;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check___sense_check_gen_2;
 } y___prices___utils___sense_check___sense_check_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__token_address;
-    PyObject *___mypyc_generator_attribute__block;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__7;
-    tuple_T3OOO ___mypyc_temp__8;
-    PyObject *___mypyc_generator_attribute__bucket;
-    PyObject *___mypyc_temp__9;
-    tuple_T3OOO ___mypyc_temp__10;
-    PyObject *___mypyc_generator_attribute__underlyings;
-    PyObject *___mypyc_temp__11;
-    PyObject *___mypyc_temp__12;
-    int64_t ___mypyc_temp__13;
-    PyObject *___mypyc_generator_attribute__und;
-    PyObject *___mypyc_generator_attribute__questionable_underlyings;
-    PyObject *___mypyc_temp__14;
-    tuple_T3OOO ___mypyc_temp__15;
-    PyObject *___mypyc_temp__16;
-    tuple_T3OOO ___mypyc_temp__17;
-    PyObject *___mypyc_generator_attribute__underlying;
-    PyObject *___mypyc_temp__18;
-    tuple_T3OOO ___mypyc_temp__19;
-    PyObject *___mypyc_temp__20;
-    tuple_T3OOO ___mypyc_temp__21;
-    PyObject *___mypyc_generator_attribute__contract;
-    PyObject *___mypyc_temp__22;
-    tuple_T3OOO ___mypyc_temp__23;
-    PyObject *___mypyc_temp__24;
-    tuple_T3OOO ___mypyc_temp__25;
-    PyObject *___mypyc_generator_attribute__underlying_addr;
-    PyObject *___mypyc_temp__26;
-    tuple_T3OOO ___mypyc_temp__27;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__token_address;
+    PyObject *m___mypyc_generator_frame_attribute__block;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_0;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_1;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_2;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_3;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_4;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_5;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_6;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_7;
+    PyObject *m___mypyc_temp__3_y___prices___utils___sense_check____exit_sense_check_gen_8;
 } y___prices___utils___sense_check____exit_sense_check_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__address;
-    PyObject *___mypyc_generator_attribute__methods;
-    PyObject *___mypyc_generator_attribute__block;
-    char ___mypyc_generator_attribute__return_exceptions;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__0;
-    tuple_T3OOO ___mypyc_temp__1;
-    PyObject *___mypyc_temp__2;
-    tuple_T3OOO ___mypyc_temp__3;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__address;
+    PyObject *m___mypyc_generator_frame_attribute__methods;
+    PyObject *m___mypyc_generator_frame_attribute__block;
+    char m___mypyc_generator_frame_attribute__return_exceptions;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y___utils___gather___gather_methods_gen_0;
+    PyObject *m___mypyc_temp__3_y___utils___gather___gather_methods_gen_1;
 } y___utils___gather___gather_methods_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__address;
-    PyObject *___mypyc_generator_attribute__methods;
-    PyObject *___mypyc_generator_attribute__block;
-    char ___mypyc_generator_attribute__return_exceptions;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__4;
-    tuple_T3OOO ___mypyc_temp__5;
-    PyObject *___mypyc_generator_attribute__contract;
-    PyObject *___mypyc_temp__6;
-    int64_t ___mypyc_temp__7;
-    int64_t ___mypyc_temp__8;
-    PyObject *___mypyc_generator_attribute__method;
-    PyObject *___mypyc_temp__9;
-    tuple_T3OOO ___mypyc_temp__10;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__address;
+    PyObject *m___mypyc_generator_frame_attribute__methods;
+    PyObject *m___mypyc_generator_frame_attribute__block;
+    char m___mypyc_generator_frame_attribute__return_exceptions;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y___utils___gather____gather_methods_brownie_gen_0;
+    PyObject *m___mypyc_temp__3_y___utils___gather____gather_methods_brownie_gen_1;
 } y___utils___gather____gather_methods_brownie_genObject;
 
 typedef struct {
     PyObject_HEAD
     CPyVTableItem *vtable;
-    PyObject *___mypyc_generator_attribute__address;
-    PyObject *___mypyc_generator_attribute__methods;
-    PyObject *___mypyc_generator_attribute__block;
-    char ___mypyc_generator_attribute__return_exceptions;
-    int32_t ___mypyc_next_label__;
-    PyObject *___mypyc_temp__11;
-    int64_t ___mypyc_temp__12;
-    int64_t ___mypyc_temp__13;
-    PyObject *___mypyc_generator_attribute__method;
-    PyObject *___mypyc_temp__14;
-    tuple_T3OOO ___mypyc_temp__15;
+    uint32_t mypyc_running;
+    PyObject *m___mypyc_generator_frame_attribute__address;
+    PyObject *m___mypyc_generator_frame_attribute__methods;
+    PyObject *m___mypyc_generator_frame_attribute__block;
+    char m___mypyc_generator_frame_attribute__return_exceptions;
+    int32_t m___mypyc_next_label__;
+    PyObject *m___mypyc_temp__3_y___utils___gather____gather_methods_raw_gen_0;
 } y___utils___gather____gather_methods_raw_genObject;
 
 #endif
