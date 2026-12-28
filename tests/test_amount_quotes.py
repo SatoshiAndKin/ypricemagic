@@ -85,6 +85,7 @@ def graph(monkeypatch: Any, pools: Any, rates: Any = None) -> Any:
 
     discovery = AsyncMock(side_effect=discover)
     monkeypatch.setattr(_routing, "discover", discovery)
+    monkeypatch.setattr(_routing, "optional_read", AsyncMock(return_value=None))
     monkeypatch.setattr(_routing, "swap", swap)
     monkeypatch.setattr(_routing, "state", AsyncMock(return_value=6))
     monkeypatch.setattr(BlockRef, "verify", AsyncMock())
@@ -124,6 +125,90 @@ def test_base_units_preserve_large_exact_decimal_and_integer_tokens() -> None:
         to_base_units(Decimal("0.0000001"), 6)
     with pytest.raises(ValueError, match="uint256"):
         to_base_units(2**256, 0)
+
+
+@run_async_test
+@pytest.mark.parametrize("paused", [True, False, None])
+async def test_spot_respects_token_pause_at_quoted_block(
+    monkeypatch: Any, paused: bool | None
+) -> None:
+    service, seen, discovery = graph(monkeypatch, [market("pool")])
+    read = AsyncMock(return_value=paused)
+    monkeypatch.setattr(_routing, "optional_read", read)
+    price = await service.price(TOKEN, BLOCK, None)
+    if paused:
+        assert price is None
+        assert seen == []
+        discovery.assert_not_awaited()
+    else:
+        assert price is not None and float(price) == 1
+    sale = await service.price(TOKEN, BLOCK, 1)
+    assert sale is not None and sale.quote is not None
+    read.assert_awaited_once_with(TOKEN, "paused()(bool)", BLOCK)
+
+
+@run_async_test
+@pytest.mark.parametrize(
+    "decimals,output_decimals,reserve_in,reserve_out,expected_out",
+    [
+        (18, 9, 465451, 3, 2),  # REZ/KABOSU, block 26730822
+        (4, 9, 1, 102893259, 102882939),  # TLM/KABOSU, block 26730826
+        (18, 18, 23018928320208212, 82526966431, 80664567340),  # UNFI/WETH, block 26730821
+    ],
+)
+async def test_dust_pool_is_unavailable_for_spot_but_keeps_sale_quote(
+    monkeypatch: Any,
+    decimals: int,
+    output_decimals: int,
+    reserve_in: int,
+    reserve_out: int,
+    expected_out: int,
+) -> None:
+    pool = replace(market("dust"), balances=(reserve_in, reserve_out))
+    service, _, _ = graph(monkeypatch, [pool])
+    monkeypatch.setattr(_routing, "state", AsyncMock(return_value=decimals))
+    monkeypatch.setattr(_routing, "swap", _markets.swap)
+
+    async def read(router: str, method: str, block: Any, *args: Any) -> Any:
+        if method == "decimals()(uint8)":
+            return output_decimals
+        amount = args[0]
+        weighted = amount * 997
+        return [amount, weighted * reserve_out // (reserve_in * 1000 + weighted)]
+
+    monkeypatch.setattr(_markets, "read", read)
+    assert await service.price(TOKEN, BLOCK, None) is None
+    sale = await service.price(TOKEN, BLOCK, 1)
+    assert sale is not None and sale.quote is not None
+    assert sale.quote.outputs == (QuoteAsset(USD, expected_out, output_decimals),)
+
+
+@run_async_test
+async def test_spot_tries_another_pool_when_intermediate_liquidity_collapses(
+    monkeypatch: Any,
+) -> None:
+    service, _, _ = graph(
+        monkeypatch,
+        [
+            market("entry", second=CHILD),
+            market("depleted", first=CHILD, depth=10000, protocol="Uniswap V3"),
+            market("alternative", first=CHILD, depth=1000),
+        ],
+        {"alternative": 2},
+    )
+    native = getattr(_routing, "swap")
+
+    async def swap(pool: Any, asset: Any, output: Any, block: Any) -> Any:
+        step = await native(pool, asset, output, block)
+        if pool.pool == "depleted":
+            assert step is not None
+            return replace(step, outputs=(QuoteAsset(USD, 1000000, 6),))
+        return step
+
+    monkeypatch.setattr(_routing, "swap", swap)
+    result = await service.price(TOKEN, BLOCK, None)
+    assert result is not None and float(result) == 2
+    assert await service.price(TOKEN, BLOCK, None, ignored=frozenset({"alternative"})) is None
 
 
 @run_async_test
@@ -245,7 +330,15 @@ async def test_cache_keys_amount_hash_mode_exclusions_and_dependencies(monkeypat
     await service.price(TOKEN, BLOCK, 1, ignored=frozenset({"unrelated"}))
     await service.price(TOKEN, BLOCK, 1, dependencies=((CHILD, BLOCK.number),))
     await service.price(TOKEN, BLOCK, 1, skip_cache=True)
-    assert len(seen) == 6
+    assert [amount for _, _, amount, _ in seen] == [
+        10**6,
+        2 * 10**6,
+        10**6,
+        2 * 10**6,
+        10**6,
+        10**6,
+        10**6,
+    ]
     assert discovery.await_count == 1
     assert len(service.result_cache.values) == 5
 

@@ -54,7 +54,15 @@ are converted using this same fixed valuation policy.
 Other stablecoins and native terminal assets retain historical feed valuation.
 A stablecoin classification alone, including one read from the database, does
 not assign a fixed $1 price. Other spot requests retain API, oracle, and wrapper
-valuation priority. DEX fallback estimates one readable token.
+valuation priority. DEX fallback skips a token whose optional ``paused()`` call
+returns true at the requested block. An absent method does not establish a
+pause. Otherwise the fallback estimates one readable token. For each swap,
+it also quotes twice the input at the same block. If the second unit would
+return less than half the first unit's output, or the larger quote is
+unavailable, the router tries another pool. This screens out severely depleted
+pools. It does not guarantee a market-wide price or test the holder's balance.
+Existing numeric cache entries predate these checks. See :doc:`caching` for
+the backed-up price reset procedure or use ``skip_cache=True`` to reprice.
 
 Amount requests always model actual sales, including USDC inputs: selling
 1,000 USDC can be worth more or less than $1,000 after DEX fees and price impact.
