@@ -125,6 +125,7 @@ async def adaptive_logs(
                 "block range is too wide",
                 "invalid block range given",
                 "query returned more than",
+                "blocks without the log index, over the maximum of",
             )
         ):
             raise
