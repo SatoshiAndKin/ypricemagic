@@ -83,7 +83,7 @@ def get_ttl_cache(
         "price": ENVS.PRICE_CACHE_MAXSIZE,
     }
     maxsize = maxsize_map[cache_type]
-    return cachebox.TTLCache(maxsize, ttl=ttl)
+    return cachebox.TTLCache(maxsize, global_ttl=ttl)
 
 
 # Pre-built default cache instances for convenience

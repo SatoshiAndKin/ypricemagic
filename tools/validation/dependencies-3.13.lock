@@ -7,6 +7,7 @@ aiolimiter==1.2.1
 aiosignal==1.4.0
 aiosqlite @ git+https://github.com/SatoshiAndKin/aiosqlite.git@b8265cce6f09bcc8015ea09036f5e05c4546d740
 annotated-types==0.8.0
+ast-serialize==0.13.1
 asttokens==3.0.2
 async-lru-threadsafe==2.0.5
 async-property==0.2.2
@@ -15,10 +16,10 @@ attrs==26.1.0
 bitarray==3.12.4
 black==26.10.1
 bobs-lazy-logging==0.0.5
-cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@10be25afe46afb32c8135db4d1b8e2d94431b9c1
+cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@89739acbe36e13bbe7b93ddd2c4c91c2715c232f
 cachetools==6.2.6
 cbor2==5.9.0
-cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@677d529145ed4429d7b4d9b753c268ad4029c0f1
+cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
 certifi==2026.10.23
 charset-normalizer==3.5.2
 checksum-dict==2.1.16
@@ -26,13 +27,13 @@ ckzg==2.1.8
 click==8.5.0
 cloudpickle==3.1.2
 cytoolz==1.2.0
-dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad
-dictstruct==0.0.9
+dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@7d2f8988d446753fc1dd2b9e93baa1efdadedb67
+dictstruct @ git+https://github.com/SatoshiAndKin/dictstruct.git@06beb80331d31ce817f4ac882f38e07f1331482b
 eip712==0.3.3
 eth-abi==5.2.0
 eth-account==0.13.7
-eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@fba2d3c72c2e0cdb7636089bf5b6894382d67f3e
-eth-event @ git+https://github.com/SatoshiAndKin/eth-event.git@d83f0afd6d57001ec73de85a292bb2c47536bb00
+eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@2db7c61834f46f3ebb5c8db50d2462c6251981f8
+eth-event @ git+https://github.com/SatoshiAndKin/eth-event.git@535391219ab98ce1e89630530ac5c684d4f74234
 eth-hash==0.8.0
 eth-keyfile==0.8.1
 eth-keys==0.8.0
@@ -41,12 +42,12 @@ eth-retry==0.3.8
 eth-rlp==3.0.0
 eth-typing==5.2.1
 eth-utils==5.3.1
-evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6b075d11b31d25ae85afb2867ac75be3657390fc
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@51102da4b086adef09a76ab61c562ee6fdd81f7f
 execnet==2.1.2
 ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@5e904b27249000b918a0f0662df9abdfda103fdd
-faster-eth-abi==5.2.32
-faster-eth-utils==5.3.30
-faster-hexbytes==1.3.10
+faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59
+faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b
+faster-hexbytes @ git+https://github.com/SatoshiAndKin/faster-hexbytes.git@05566f64f6e5f77534299787b50a71d0ce2c3afd
 frozenlist==1.8.0
 hexbytes==1.3.1
 hypothesis==6.27.3
@@ -57,12 +58,12 @@ iniconfig==2.3.1
 joblib==1.6.0
 lark==1.3.1
 lazy-object-proxy==1.13.0
-librt==0.16.0
+librt==0.17.0
 msgspec==0.19.0
 multicall==0.15.2
 multidict==6.9.1
-mypy @ git+https://github.com/SatoshiAndKin/mypy.git@18a37e099bba69872e38adaee3319c125c97048e
-mypy-extensions==1.1.0
+mypy==2.5.0
+mypy-extensions==1.2.0
 numpy==2.5.4
 packaging==24.2
 parsimonious==0.10.0

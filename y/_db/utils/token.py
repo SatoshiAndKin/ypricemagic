@@ -1,8 +1,10 @@
 import logging
 import threading
 import time
+from collections.abc import Iterable
 from functools import lru_cache
 from operator import getitem
+from typing import cast
 
 import a_sync
 from cachetools import TTLCache, cached
@@ -443,7 +445,11 @@ def known_buckets() -> dict[str, str]:
         >>> buckets = known_buckets()
         >>> print(buckets)
     """
-    return dict(select((t.address, t.bucket) for t in Token if t.chain.id == CHAINID and t.bucket))
+    rows = cast(
+        Iterable[tuple[str, str]],
+        select((t.address, t.bucket) for t in Token if t.chain.id == CHAINID and t.bucket),
+    )
+    return dict(rows)
 
 
 @cached(TTLCache(maxsize=1, ttl=60 * 60), lock=threading.Lock())
@@ -461,9 +467,11 @@ def known_decimals() -> dict[str, int]:
         >>> decimals = known_decimals()
         >>> print(decimals)
     """
-    return dict(
-        select((t.address, t.decimals) for t in Token if t.chain.id == CHAINID and t.decimals)
+    rows = cast(
+        Iterable[tuple[str, int]],
+        select((t.address, t.decimals) for t in Token if t.chain.id == CHAINID and t.decimals),
     )
+    return dict(rows)
 
 
 @cached(TTLCache(maxsize=1, ttl=60 * 60), lock=threading.Lock())
@@ -481,7 +489,11 @@ def known_symbols() -> dict[str, str]:
         >>> symbols = known_symbols()
         >>> print(symbols)
     """
-    return dict(select((t.address, t.symbol) for t in Token if t.chain.id == CHAINID and t.symbol))
+    rows = cast(
+        Iterable[tuple[str, str]],
+        select((t.address, t.symbol) for t in Token if t.chain.id == CHAINID and t.symbol),
+    )
+    return dict(rows)
 
 
 @cached(TTLCache(maxsize=1, ttl=60 * 60), lock=threading.Lock())
@@ -499,7 +511,11 @@ def known_names() -> dict[str, str]:
         >>> names = known_names()
         >>> print(names)
     """
-    return dict(select((t.address, t.name) for t in Token if t.chain.id == CHAINID and t.name))
+    rows = cast(
+        Iterable[tuple[str, str]],
+        select((t.address, t.name) for t in Token if t.chain.id == CHAINID and t.name),
+    )
+    return dict(rows)
 
 
 if CHAINID == 1:

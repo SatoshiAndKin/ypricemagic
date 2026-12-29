@@ -12,16 +12,15 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad` |
-| Brownie | `fba2d3c72c2e0cdb7636089bf5b6894382d67f3e` |
-| eth-event | `d83f0afd6d57001ec73de85a292bb2c47536bb00` |
-| evmspec | `6b075d11b31d25ae85afb2867ac75be3657390fc` |
-| cchecksum | `677d529145ed4429d7b4d9b753c268ad4029c0f1` |
-| mypy/mypyc | `18a37e099bba69872e38adaee3319c125c97048e` |
+| dank-mids | `7d2f8988d446753fc1dd2b9e93baa1efdadedb67` |
+| Brownie | `2db7c61834f46f3ebb5c8db50d2462c6251981f8` |
+| evmspec | `51102da4b086adef09a76ab61c562ee6fdd81f7f` |
+| cchecksum | `db250015a3592de0fb709cc1d8089b21cd9afb6b` |
+| mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 
-Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
-The cchecksum backport owns its normalization buffer through scalar/bulk conversion
-while retaining the ABI stack's 0.4.6 requirement. Evmspec retains optional
+Cachebox 6.2.12 uses the fork’s per-key ownership fix at `89739acbe36e13bbe7b93ddd2c4c91c2715c232f`. The ez-a-sync and aiosqlite pins retain their native repairs.
+Cchecksum 0.6.0 includes the buffer ownership fix for scalar and bulk conversion.
+Evmspec retains optional
 transaction `blockTimestamp` and replaces unavailable isolated-build requirements.
 Python 3.11–3.13 Linux ARM64 constraint files record the immutable native graph.
 
@@ -90,10 +89,10 @@ quota exhaustion. The SDK and original pricing/server migration PRs have been
 merged. This follow-up does not deploy the applications; original draft branches
 remain available.
 
-## Pinned SDK dependency
+## Merged SDK dependency
 
 Build requirements, runtime requirements and Python 3.11–3.13 native constraints
-use dank-mids revision `9970c33b7f0a9031ea8d3bc10d6747c6eb0247ad`.
+now use merged dank-mids master `33d64a962a2ff2a60f4ddb0d1d17e6b0fbbd89c0`.
 This retains the reviewed synchronization and hash-header RPC error repair,
 preserving provider error code, message, arbitrary data and request context.
 Current pricing master, including the merged concurrent event-query repair,

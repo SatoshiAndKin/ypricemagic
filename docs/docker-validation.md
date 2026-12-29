@@ -232,11 +232,10 @@ A failed archive probe records its stage, block number, and exception type witho
 storing the private endpoint. Focused code checks can run independently, but full
 suites and local-node comparisons require a successful probe.
 
-The pinned [compiler backport](https://github.com/SatoshiAndKin/mypy/pull/1)
-repairs byte concatenation reference counts in mypyc 1.19.1. The pinned
-[Brownie source build](https://github.com/SatoshiAndKin/brownie/pull/3) uses this
-compiler, so its native bytecode scanner releases intermediate buffers. Both
-retain the current Web3 6 dependency contract. The pinned
+Mypyc 2.5.0 includes the bytes ownership repair for Brownie's native bytecode
+scanner. Brownie and eth-event also use the [qualified TypedDict repair](https://github.com/SatoshiAndKin/mypy/pull/8).
+Dank-mids uses the same compiler with the imported overload fix for aiolimiter.
+The pinned
 [ez-a-sync repair](https://github.com/SatoshiAndKin/ez-a-sync/pull/1) binds constant
 arguments before mapped keys, releases unwrapped callables, and preserves child
 and caller cancellation. These repairs live in their owning repositories.

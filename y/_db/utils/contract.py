@@ -113,7 +113,7 @@ def known_deploy_blocks() -> dict[str, int]:
     """
     return dict(
         select(
-            (c.address, c.deploy_block.number)
+            (c.address, c.deploy_block.number)  # type: ignore[attr-defined]
             for c in Contract
             if c.chain.id == CHAINID and c.deploy_block is not None and c.deploy_block.number
         )

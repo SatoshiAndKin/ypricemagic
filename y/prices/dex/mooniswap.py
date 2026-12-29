@@ -13,7 +13,7 @@ from y._decorators import stuck_coro_debugger
 from y.classes.common import ERC20
 from y.constants import weth
 from y.contracts import Contract
-from y.datatypes import AnyAddressType, Block
+from y.datatypes import AnyAddressType, Block, PriceResult
 from y.prices import magic
 from y.utils import gather_methods
 
@@ -122,6 +122,11 @@ async def get_pool_price(
         ),
         ERC20(address, asynchronous=True).total_supply_readable(block, sync=False),
     )
+    bal0 = cast(int | Decimal, bal0)
+    bal1 = cast(int | Decimal, bal1)
+    price0 = cast(PriceResult, price0)
+    price1 = cast(PriceResult, price1)
+    total_supply = cast(float, total_supply)
 
     if token0 == ZERO_ADDRESS:
         bal0 = Decimal(bal0) / 10**18
@@ -129,4 +134,4 @@ async def get_pool_price(
         bal1 = Decimal(bal1) / 10**18
 
     totalVal = bal0 * Decimal(float(price0)) + bal1 * Decimal(float(price1))
-    return cast(Decimal, totalVal / Decimal(total_supply))
+    return totalVal / Decimal(total_supply)

@@ -381,7 +381,7 @@ class Chainlink(a_sync.ASyncGenericBase):
             block = await dank_eth.block_number
         return await self._get_feed(asset, await BlockRef.resolve(block))
 
-    @cachebox.cached(cachebox.TTLCache(1000, ttl=ENVS.CACHE_TTL))
+    @cachebox.cached(cachebox.TTLCache(1000, global_ttl=ENVS.CACHE_TTL))
     @stuck_coro_debugger
     async def _get_feed(self, asset: AnyAddressType, block: BlockRef) -> Feed | None:
         selected: Feed | None = None
@@ -480,7 +480,7 @@ class Chainlink(a_sync.ASyncGenericBase):
         logger.debug("getting price for %s at %s", asset, block)
         return await self._get_price(str(asset), await BlockRef.resolve(block))
 
-    @cachebox.cached(cachebox.TTLCache(1000, ttl=ENVS.CACHE_TTL))
+    @cachebox.cached(cachebox.TTLCache(1000, global_ttl=ENVS.CACHE_TTL))
     async def _get_price(self, asset: Address, block: BlockRef) -> UsdPrice | None:
         asset = convert.to_address(asset)
         if asset == ZERO_ADDRESS:
