@@ -13,12 +13,12 @@ Original migration acceptance used pricing
 | Dependency | Revision |
 | --- | --- |
 | dank-mids | `b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4` |
-| Brownie | `87083f05384be4412d81f2cbdb5fee9d78497af7` |
+| Brownie | `2db7c61834f46f3ebb5c8db50d2462c6251981f8` |
 | evmspec | `6d3ccd63e47a628048f59af1d96707ca348dac2d` |
 | cchecksum | `db250015a3592de0fb709cc1d8089b21cd9afb6b` |
 | mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 
-Existing immutable ez-a-sync, aiosqlite and cachebox native repairs are retained.
+Cachebox 6.2.12 uses the fork’s per-key ownership fix at `89739acbe36e13bbe7b93ddd2c4c91c2715c232f`. The ez-a-sync and aiosqlite pins retain their native repairs.
 Cchecksum 0.6.0 includes the buffer ownership fix for scalar and bulk conversion.
 Evmspec retains optional
 transaction `blockTimestamp` and replaces unavailable isolated-build requirements.

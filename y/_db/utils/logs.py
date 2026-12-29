@@ -393,7 +393,7 @@ def get_topic_dbid(topic: Topic) -> int:
     return entity.dbid
 
 
-@cachebox.cached(cachebox.TTLCache(10000, ttl=600))
+@cachebox.cached(cachebox.TTLCache(10000, global_ttl=600))
 async def get_hash_dbid(txhash: HexStr) -> int:
     return await _get_hash_dbid(txhash)
 

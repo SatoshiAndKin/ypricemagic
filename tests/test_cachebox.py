@@ -71,7 +71,7 @@ class TestTTLCacheBounds:
     """Verify TTLCache respects maxsize bounds."""
 
     def test_ttl_cache_maxsize_respected(self) -> None:
-        cache: cachebox.TTLCache[int, str] = cachebox.TTLCache(3, ttl=60)
+        cache: cachebox.TTLCache[int, str] = cachebox.TTLCache(3, global_ttl=60)
         cache[1] = "a"
         cache[2] = "b"
         cache[3] = "c"
@@ -169,7 +169,7 @@ class TestCachedDecoratorTTL:
     """Verify cachebox.cached with TTLCache."""
 
     def test_ttl_cache_decorator(self) -> None:
-        cache: cachebox.TTLCache[Hashable, str] = cachebox.TTLCache(128, ttl=3600)
+        cache: cachebox.TTLCache[Hashable, str] = cachebox.TTLCache(128, global_ttl=3600)
 
         @cachebox.cached(cache)
         def get_value(key: str) -> str:

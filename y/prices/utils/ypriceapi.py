@@ -120,7 +120,7 @@ async def get_session() -> ClientSession:
     )
 
 
-@cachebox.cached(cachebox.TTLCache(128, ttl=TEN_MINUTES))
+@cachebox.cached(cachebox.TTLCache(128, global_ttl=TEN_MINUTES))
 async def get_chains() -> dict[int, str]:
     """Get the supported chains from ypriceAPI.
 
@@ -138,7 +138,7 @@ async def get_chains() -> dict[int, str]:
     return {int(k): v for k, v in chains.items()}
 
 
-@cachebox.cached(cachebox.TTLCache(128, ttl=TEN_MINUTES))
+@cachebox.cached(cachebox.TTLCache(128, global_ttl=TEN_MINUTES))
 async def chain_supported(chainid: int) -> bool:
     """Check if a chain is supported by ypriceAPI.
 

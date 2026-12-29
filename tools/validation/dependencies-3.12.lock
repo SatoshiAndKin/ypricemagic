@@ -16,7 +16,7 @@ attrs==26.1.0
 bitarray==3.12.4
 black==26.10.1
 bobs-lazy-logging==0.0.5
-cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@10be25afe46afb32c8135db4d1b8e2d94431b9c1
+cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@89739acbe36e13bbe7b93ddd2c4c91c2715c232f
 cachetools==6.2.6
 cbor2==5.9.0
 cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
@@ -32,13 +32,13 @@ dictstruct==0.0.9
 eip712==0.3.3
 eth-abi==5.2.0
 eth-account==0.13.7
-eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@87083f05384be4412d81f2cbdb5fee9d78497af7
+eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@2db7c61834f46f3ebb5c8db50d2462c6251981f8
 eth-event @ git+https://github.com/SatoshiAndKin/eth-event.git@535391219ab98ce1e89630530ac5c684d4f74234
 eth-hash==0.8.0
 eth-keyfile==0.8.1
 eth-keys==0.8.0
 eth-pydantic-types==0.2.7
-eth-retry==0.3.7
+eth-retry==0.3.8
 eth-rlp==3.0.0
 eth-typing==5.2.1
 eth-utils==5.3.1
