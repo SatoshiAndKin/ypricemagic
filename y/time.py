@@ -349,7 +349,7 @@ def _closest_block_after_timestamp_cached(timestamp: int) -> BlockNumber:
     return BlockNumber(hi)
 
 
-@cachebox.cached(cachebox.TTLCache(1, ttl=300))
+@cachebox.cached(cachebox.TTLCache(1, global_ttl=300))
 @eth_retry.auto_retry
 def check_node() -> None:
     """
@@ -371,7 +371,7 @@ def check_node() -> None:
         )
 
 
-@cachebox.cached(cachebox.TTLCache(1, ttl=300))
+@cachebox.cached(cachebox.TTLCache(1, global_ttl=300))
 @eth_retry.auto_retry
 async def check_node_async() -> None:
     """
