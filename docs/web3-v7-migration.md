@@ -12,9 +12,9 @@ Original migration acceptance used pricing
 
 | Dependency | Revision |
 | --- | --- |
-| dank-mids | `b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4` |
+| dank-mids | `7d2f8988d446753fc1dd2b9e93baa1efdadedb67` |
 | Brownie | `2db7c61834f46f3ebb5c8db50d2462c6251981f8` |
-| evmspec | `6d3ccd63e47a628048f59af1d96707ca348dac2d` |
+| evmspec | `51102da4b086adef09a76ab61c562ee6fdd81f7f` |
 | cchecksum | `db250015a3592de0fb709cc1d8089b21cd9afb6b` |
 | mypy/mypyc | 2.5.0 for pricing. Brownie and eth-event use the TypedDict repair in mypy #8. Dank-mids also uses the overload repair in that PR. |
 

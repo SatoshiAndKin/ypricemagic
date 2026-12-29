@@ -5,10 +5,10 @@ cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@89739acbe36e13bbe7b
 cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
 checksum_dict>=2.1.9,<3
 click==8.5.0
-dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4
+dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@7d2f8988d446753fc1dd2b9e93baa1efdadedb67
 eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@2db7c61834f46f3ebb5c8db50d2462c6251981f8
 eth_retry>=0.3.8
-evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6d3ccd63e47a628048f59af1d96707ca348dac2d
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@51102da4b086adef09a76ab61c562ee6fdd81f7f
 ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@5e904b27249000b918a0f0662df9abdfda103fdd
 faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59
 faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b

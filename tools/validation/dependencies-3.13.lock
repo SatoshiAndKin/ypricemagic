@@ -27,8 +27,8 @@ ckzg==2.1.8
 click==8.5.0
 cloudpickle==3.1.2
 cytoolz==1.2.0
-dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@b0ea2eee89439325c1ed0ab5b52d9dc06863d6a4
-dictstruct==0.0.9
+dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@7d2f8988d446753fc1dd2b9e93baa1efdadedb67
+dictstruct @ git+https://github.com/SatoshiAndKin/dictstruct.git@06beb80331d31ce817f4ac882f38e07f1331482b
 eip712==0.3.3
 eth-abi==5.2.0
 eth-account==0.13.7
@@ -42,7 +42,7 @@ eth-retry==0.3.8
 eth-rlp==3.0.0
 eth-typing==5.2.1
 eth-utils==5.3.1
-evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@6d3ccd63e47a628048f59af1d96707ca348dac2d
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@51102da4b086adef09a76ab61c562ee6fdd81f7f
 execnet==2.1.2
 ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@5e904b27249000b918a0f0662df9abdfda103fdd
 faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59
