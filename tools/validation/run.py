@@ -261,7 +261,7 @@ def main() -> int:
     parser.add_argument("--source", type=Path, default=ROOT)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--image", help="Reuse this exact dependency image for comparisons")
-    parser.add_argument("--python", choices=("3.11", "3.12", "3.13"), default="3.12")
+    parser.add_argument("--python", choices=("3.11", "3.12", "3.13", "3.14"), default="3.12")
     parser.add_argument(
         "--env-file", type=Path, help="Docker env file; never copied into reports or images"
     )

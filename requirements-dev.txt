@@ -7,4 +7,5 @@ pytest
 pytest-timeout==2.2.0
 numpy
 # Retain the shared event loop and release completed test state.
-pytest-asyncio-cooperative @ git+https://github.com/SatoshiAndKin/pytest-asyncio-cooperative@17677c7145d24c36917036877681eb83225ccdb3
+pytest-asyncio-cooperative @ git+https://github.com/SatoshiAndKin/pytest-asyncio-cooperative@17677c7145d24c36917036877681eb83225ccdb3 ; python_version < '3.14'
+pytest-asyncio-cooperative==0.40.0; python_version >= '3.14'
