@@ -237,7 +237,7 @@ async def test_v3_entry_normalizes_before_real_routing(
         sync=False,
     )
     assert result is not None and float(result) == 2
-    assert seen == [("chosen", token, 1000000, USD)]
+    assert seen == [("chosen", token, 1000000, USD), ("chosen", token, 2000000, USD)]
     resolve.assert_awaited_once_with(block_number)
     price.assert_awaited_once_with(
         convert.to_address(token),

@@ -12,7 +12,7 @@ from y.datatypes import PriceResult, PriceStep, QuoteAsset, QuoteDetails, QuoteS
 from y.prices._candidates import valid_price
 from y.prices._markets import Market, address, discover, swap
 from y.prices._quote import SharedCache, to_base_units
-from y.prices._rpc import BlockRef, state, unavailable
+from y.prices._rpc import BlockRef, optional_read, state, unavailable
 from y.prices._usdc import USDC_VALUATION, fixed_usdc_price
 from y.utils._timing import timed
 
@@ -43,6 +43,7 @@ class SearchContext:
     rejected: set[tuple[str, str, str]] = field(default_factory=set)
     rejected_redemptions: set[str] = field(default_factory=set)
     swaps: dict[tuple[str, str, str, int], QuoteStep] = field(default_factory=dict)
+    spot: bool = False
 
 
 def priced_steps(steps: tuple[QuoteStep, ...], value: Decimal) -> tuple[PriceStep, ...]:
@@ -188,8 +189,10 @@ class QuoteService:
                 async for step, changed_pools in candidates:
                     # Alternatives see the original request state, never a failed
                     # candidate's provisional exclusions or rejection decisions.
-                    candidate = SearchContext(
-                        search.rejected.copy(), search.rejected_redemptions.copy(), search.swaps
+                    candidate = replace(
+                        search,
+                        rejected=search.rejected.copy(),
+                        rejected_redemptions=search.rejected_redemptions.copy(),
                     )
                     used = ignored | frozenset(changed_pools) | {step.contract}
                     outputs = aggregate([output for output in step.outputs if output.amount])
@@ -367,6 +370,13 @@ class QuoteService:
             return None
         try:
             step = await swap(market, asset, output, block)
+            if step is not None and search.spot:
+                # A tiny pool can return a positive quote even when the first
+                # sale drains it. Require the second unit to yield at least
+                # half as much as the first at the same block and on this edge.
+                doubled = await swap(market, replace(asset, amount=2 * asset.amount), output, block)
+                if doubled is None or 2 * doubled.outputs[0].amount < 3 * step.outputs[0].amount:
+                    step = None
         except Exception as exc:
             if not unavailable(exc):
                 raise
@@ -483,6 +493,10 @@ class QuoteService:
         )
 
         async def calculate() -> PriceResult | None:
+            # A pool can still quote a paused token even when transfers fail.
+            # ERC-20 does not require paused(), so only reject an explicit true.
+            if amount is None and await optional_read(token, "paused()(bool)", block) is True:
+                return None
             with localcontext() as context:
                 context.prec = 100
                 estimate = await self.estimate(
@@ -492,6 +506,7 @@ class QuoteService:
                     frozenset(address(t) for t, _ in dependencies),
                     skip_cache,
                     first_markets=first_markets,
+                    search=SearchContext(spot=amount is None),
                 )
                 if estimate is None:
                     return None

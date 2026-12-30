@@ -135,7 +135,10 @@ async def test_uniswap_v2(monkeypatch: pytest.MonkeyPatch, scenario: str) -> Non
         "exhausted": ["deep", "shallow"],
         "tie": ["a"],
     }[scenario]
-    assert seen == [(pool, TOKEN, 10**6, USD) for pool in attempted]
+    expected_calls = [(pool, TOKEN, 10**6, USD) for pool in attempted]
+    if expected is not None:
+        expected_calls.append((attempted[-1], TOKEN, 2 * 10**6, USD))
+    assert seen == expected_calls
 
 
 @pytest.mark.parametrize("token", V2_TOKENS)

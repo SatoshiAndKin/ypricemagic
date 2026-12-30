@@ -245,7 +245,9 @@ async def test_multiplexer_includes_slipstream(monkeypatch: Any, scenario: str) 
     expected = ["shallow"] if scenario == "excluded" else ["slipstream"]
     if scenario == "unavailable":
         expected.append("shallow")
-    assert seen == [(pool, TOKEN, 10**6, USD) for pool in expected]
+    assert seen == [(pool, TOKEN, 10**6, USD) for pool in expected] + [
+        (expected[-1], TOKEN, 2 * 10**6, USD)
+    ]
 
 
 @run_async_test
@@ -271,7 +273,7 @@ async def test_multiplexer_normalizes_supported_addresses(monkeypatch: Any, kind
         uniswap_multiplexer.get_price(inputs[kind], BLOCK.number, skip_cache=True)
     )
     assert result is not None and float(result) == 2
-    assert seen == [("pool", token, 10**6, USD)]
+    assert seen == [("pool", token, 10**6, USD), ("pool", token, 2 * 10**6, USD)]
     discovery.assert_awaited_once_with(
         token,
         BLOCK,
