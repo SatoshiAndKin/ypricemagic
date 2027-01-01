@@ -11,8 +11,13 @@ permissions:
 
 jobs:
   test:
+    name: ${{ matrix.python == '3.12' && 'test' || 'test (Python 3.15)' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.15"]
     steps:
       # The scheduled Renovate run uses GITHUB_TOKEN. Its PR event can require approval.
       - name: Find the upstream PR after Renovate
@@ -36,18 +41,18 @@ jobs:
       - uses: actions/setup-python@v7
         if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Set up uv
         if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
         uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
-          cache-dependency-glob: tools/validation/dependencies-3.12.lock
+          cache-dependency-glob: tools/validation/dependencies-${{ matrix.python }}.lock
 
       - name: Build and test
         if: github.event_name == 'pull_request' || steps.upstream.outputs.ref
         run: |
-          uv pip install --system -r tools/validation/dependencies-3.12.lock
+          uv pip install --system -r tools/validation/dependencies-${{ matrix.python }}.lock
           python -m pip install --no-deps --no-build-isolation -e .
           python -m pytest --noconftest tests/test_dank_import_guard.py tests/test_cachebox.py tools/validation/test_runner.py

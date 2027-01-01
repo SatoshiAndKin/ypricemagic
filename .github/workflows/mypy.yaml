@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(github.event_name == 'push' && '["ski-kvm-public-shell-medium"]' || '["ubuntu-latest", "macos-latest", "windows-latest"]') }}
-        pyversion: ${{ fromJSON(github.event_name == 'push' && '["3.12"]' || '["3.11", "3.12", "3.13", "3.14"]') }}
+        pyversion: ${{ fromJSON(github.event_name == 'push' && '["3.12"]' || '["3.11", "3.12", "3.13", "3.14", "3.15"]') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -60,6 +60,13 @@ jobs:
       - name: Allow long dependency submodule paths on Windows
         if: runner.os == 'Windows'
         run: git config --global core.longpaths true
+
+      # The Python 3.15 ckzg source build needs the MSVC assembler and librarian.
+      - name: Set up MSVC for the Windows 3.15 dependencies
+        if: runner.os == 'Windows' && matrix.pyversion == '3.15'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
 
       - name: Install build and runtime dependencies
         shell: python
