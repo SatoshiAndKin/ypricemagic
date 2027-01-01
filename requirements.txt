@@ -4,7 +4,7 @@ bobs_lazy_logging==0.0.5
 cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@89739acbe36e13bbe7b93ddd2c4c91c2715c232f
 cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
 checksum_dict>=2.1.9,<3; python_version < '3.15'
-checksum-dict @ git+https://github.com/BobTheBuidler/checksum_dict.git@cf771862afdaf51bc522b4acf96b6a4a38db2420 ; python_version >= '3.15'
+checksum-dict @ git+https://github.com/SatoshiAndKin/checksum_dict.git@7be6d23f2499aa53ead2904acf2fe5409edbf69c ; python_version >= '3.15'
 click==8.5.0
 dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@7d2f8988d446753fc1dd2b9e93baa1efdadedb67 ; python_version < '3.15'
 dank_mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@ec9c09dfeff69c8053c46f2ce4c4960acb31427d ; python_version >= '3.15'

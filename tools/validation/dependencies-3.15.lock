@@ -22,7 +22,7 @@ cbor2==5.9.0
 cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
 certifi==2026.10.23
 charset-normalizer==3.5.2
-checksum-dict @ git+https://github.com/BobTheBuidler/checksum_dict.git@cf771862afdaf51bc522b4acf96b6a4a38db2420
+checksum-dict @ git+https://github.com/SatoshiAndKin/checksum_dict.git@7be6d23f2499aa53ead2904acf2fe5409edbf69c
 ckzg==2.1.8
 click==8.5.0
 cloudpickle==3.1.2
