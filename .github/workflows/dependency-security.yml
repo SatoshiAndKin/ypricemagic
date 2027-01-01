@@ -28,6 +28,8 @@ jobs:
       - name: Scan the exact revision
         env:
           TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+          # Historical benchmark evidence. No build consumes this lockfile.
+          ARCHIVED_BENCHMARK_LOCK: audits/results/2026-09-13-memory/cache-ownership/build/Cargo.lock
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -37,4 +39,6 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/source,readonly" \
             "$TRIVY_IMAGE" fs --cache-dir /tmp/trivy-cache --offline-scan \
             --no-progress --disable-telemetry --skip-version-check --skip-dirs /source/.git \
+            --skip-files "/source/$ARCHIVED_BENCHMARK_LOCK" \
+            --file-patterns 'pip:tools/validation/dependencies-[0-9]+\.[0-9]+\.lock$' \
             --scanners vuln --include-dev-deps --exit-code 1 --timeout 8m /source

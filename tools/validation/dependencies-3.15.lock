@@ -1,0 +1,123 @@
+# Linux ARM64 Python 3.15 native validation dependencies.
+# Resolved for the immutable Web3 v7 stack with owned native checksum buffers.
+aiofiles==25.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiolimiter==1.2.1
+aiosignal==1.4.0
+aiosqlite @ git+https://github.com/SatoshiAndKin/aiosqlite.git@b8265cce6f09bcc8015ea09036f5e05c4546d740
+annotated-types==0.8.0
+ast-serialize==0.13.1
+asttokens==3.0.2
+async-lru-threadsafe @ git+https://github.com/SatoshiAndKin/faster-async-lru.git@95a3faffbea905f21405aa320690d1a85e3ce8c3
+async-property==0.2.2
+asyncpg==0.31.0
+attrs==26.1.0
+bitarray==3.12.4
+black==26.10.1
+bobs-lazy-logging==0.0.5
+cachebox @ git+https://github.com/SatoshiAndKin/cachebox.git@89739acbe36e13bbe7b93ddd2c4c91c2715c232f
+cachetools==6.2.6
+cbor2==5.9.0
+cchecksum @ git+https://github.com/SatoshiAndKin/cchecksum.git@db250015a3592de0fb709cc1d8089b21cd9afb6b
+certifi==2026.10.23
+charset-normalizer==3.5.2
+checksum-dict @ git+https://github.com/SatoshiAndKin/checksum_dict.git@7be6d23f2499aa53ead2904acf2fe5409edbf69c
+ckzg==2.1.8
+click==8.5.0
+cloudpickle==3.1.2
+cytoolz==1.2.0
+dank-mids @ git+https://github.com/SatoshiAndKin/dank_mids.git@ec9c09dfeff69c8053c46f2ce4c4960acb31427d
+dictstruct @ git+https://github.com/SatoshiAndKin/dictstruct.git@06beb80331d31ce817f4ac882f38e07f1331482b
+eip712==0.3.3
+eth-abi==5.2.0
+eth-account==0.13.7
+eth-brownie @ git+https://github.com/SatoshiAndKin/brownie.git@2db7c61834f46f3ebb5c8db50d2462c6251981f8
+eth-event @ git+https://github.com/SatoshiAndKin/eth-event.git@535391219ab98ce1e89630530ac5c684d4f74234
+eth-hash==0.8.0
+eth-keyfile==0.8.1
+eth-keys==0.8.0
+eth-pydantic-types==0.2.7
+eth-retry==0.3.8
+eth-rlp==3.0.0
+eth-typing==5.2.1
+eth-utils==5.3.1
+evmspec @ git+https://github.com/SatoshiAndKin/evmspec.git@51102da4b086adef09a76ab61c562ee6fdd81f7f
+execnet==2.1.2
+ez-a-sync @ git+https://github.com/SatoshiAndKin/ez-a-sync.git@ec108f2357adafb2d270b55fecf06c79a7f39fe5
+faster-eth-abi @ git+https://github.com/SatoshiAndKin/faster-eth-abi.git@52bc2ce2157f37fdfcecce03d9c274966a88cf59
+faster-eth-utils @ git+https://github.com/SatoshiAndKin/faster-eth-utils.git@ad11b34f63b75347eb540e2da4e81c6762146f9b
+faster-hexbytes @ git+https://github.com/SatoshiAndKin/faster-hexbytes.git@05566f64f6e5f77534299787b50a71d0ce2c3afd
+frozenlist==1.8.0
+hexbytes==1.3.1
+hypothesis==6.27.3
+idna==3.20
+immutables==0.21
+inflection==0.5.1
+iniconfig==2.3.1
+joblib==1.6.0
+lark==1.3.1
+lazy-object-proxy==1.13.0
+librt==0.17.0
+msgspec==0.20.0
+multicall==0.15.2
+multidict==6.9.1
+mypy==2.5.0
+mypy-extensions==1.2.0
+numpy==2.5.4
+packaging==24.2
+parsimonious==0.10.0
+pathspec==1.1.1
+platformdirs==4.14.3
+pluggy==1.7.0
+pony @ git+https://github.com/SatoshiAndKin/pony.git@e8b686c2e2334a37c6eca0df4dc9eadde17068ca
+pony-stubs==0.5.2
+prompt-toolkit==3.0.53
+propcache==0.5.4
+psutil==5.9.8
+py==1.11.0
+py-solc-ast==1.2.10
+py-solc-x==2.1.0
+pycryptodome==3.24.1
+pydantic==2.14.3
+pydantic-core==2.50.4
+pygments==2.21.0
+pygments-lexer-solidity==0.7.0
+pytest==9.2.0
+pytest-asyncio-cooperative==0.40.0
+pytest-timeout==2.2.0
+pytest-xdist==3.8.0
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+pytokens==0.4.1
+pyunormalize==18.0.0
+pyyaml==6.0.3
+regex==2026.11.15
+requests==2.34.2
+rlp==5.0.0
+safe-pysha3==1.0.7
+semantic-version==2.10.0
+setuptools==84.1.0
+setuptools-scm==10.2.1
+sortedcontainers==2.4.0
+toolz==1.2.0
+tqdm==4.70.1
+typed-envs @ git+https://github.com/SatoshiAndKin/typed-envs.git@fa946fc5a32ea27772c2582a57c2a40ffc126951
+types-cachetools==7.0.0.20260713
+types-python-dateutil==2.9.0.20261029
+types-pyyaml==6.0.12.20260906
+types-requests==2.33.0.20261030
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+ujson==6.1.0
+urllib3==2.8.0
+vcs-versioning==2.2.2
+vvm==0.3.2
+vyper==0.4.3
+wcwidth==0.9.4
+web3==7.16.0
+websockets==15.0.1
+wheel==0.48.0
+wrapt==1.17.3
+yarl==1.25.1

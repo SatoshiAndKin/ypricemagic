@@ -223,7 +223,13 @@ class AddressProvider(_CurveEventsLoader):
             ):
                 if debug_logs:
                     _startup_logger_log_debug("loading pools from cryptopool factories")
-                await a_sync.map(Factory, identifiers, asynchronous=self.asynchronous)
+
+                async def load_factory(address: Address) -> bool:
+                    return await Factory(
+                        convert.to_address(address), asynchronous=self.asynchronous
+                    )
+
+                await a_sync.map(load_factory, identifiers)
 
         await igather([_load_metapool_factories(), _load_cryptopool_factories()])
 

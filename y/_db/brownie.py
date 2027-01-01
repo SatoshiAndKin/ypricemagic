@@ -145,7 +145,7 @@ class AsyncCursor:
 
 cur: Final = AsyncCursor(_get_data_folder().joinpath("deployments.db"))
 _register_atexit(cur._close_at_shutdown)
-fetchone: Final = SmartProcessingQueue(
+fetchone: Final[SmartProcessingQueue[str, ..., tuple[Any, ...] | None]] = SmartProcessingQueue(
     cur.fetchone, num_workers=32, name="y._db.brownie.AsyncCursor.fetchone"
 )
 

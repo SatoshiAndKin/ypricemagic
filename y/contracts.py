@@ -1308,7 +1308,9 @@ async def _resolve_proxy_async(address: Address) -> tuple[str, list[ABIElement]]
     return name, abi
 
 
-_resolve_proxy_async_queue = SmartProcessingQueue(_resolve_proxy_async, num_workers=8)
+_resolve_proxy_async_queue: SmartProcessingQueue[Address, ..., tuple[str, list[ABIElement]]] = (
+    SmartProcessingQueue(_resolve_proxy_async, num_workers=8)
+)
 
 
 def _setup_events(contract: Contract) -> None:

@@ -1,7 +1,7 @@
 import itertools
 import logging
 from collections.abc import Iterable, Sequence
-from functools import lru_cache
+from functools import lru_cache, partial
 from operator import getitem
 from threading import Lock, local
 from time import monotonic
@@ -316,7 +316,7 @@ async def bulk_insert(
         blocks_fut = submit(_bulk_insert, Block, _BLOCK_COLS_EXTENDED, blocks, sync=True)
     else:
         blocks = tuple((CHAINID, block) for block in {log.blockNumber for log in logs})
-        blocks_fut = submit(_bulk_insert, Block, _BLOCK_COLS, blocks, sync=True)
+        blocks_fut = submit(partial(_bulk_insert, Block, _BLOCK_COLS, blocks, sync=True))
     del blocks
 
     txhashes = (txhash.hex() for txhash in {log.transactionHash for log in logs})

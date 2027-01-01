@@ -184,7 +184,7 @@ class BalancerV1Pool(BalancerPool):
         """
         return cast(
             dict[ERC20, Decimal],
-            await self.get_balance.map(self.__tokens__, block=block or "latest"),
+            await self.get_balance.map(await self.__tokens__, block=block or "latest"),
         )
 
     @stuck_coro_debugger

@@ -120,7 +120,7 @@ def build(
     lock = source / f"tools/validation/dependencies-{version}.lock"
     (context / "constraints.txt").write_text(lock.read_text() if lock.is_file() else "")
     config = tomllib.loads((source / "pyproject.toml").read_text())
-    requirements = config["build-system"]["requires"] + ["setuptools<81", "setuptools-scm", "black"]
+    requirements = config["build-system"]["requires"] + ["setuptools-scm", "black"]
     (context / "requirements-build.txt").write_text("\n".join(requirements) + "\n")
     shutil.copyfile(harness / "Dockerfile", context / "Dockerfile")
     shutil.copyfile(
@@ -261,7 +261,9 @@ def main() -> int:
     parser.add_argument("--source", type=Path, default=ROOT)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--image", help="Reuse this exact dependency image for comparisons")
-    parser.add_argument("--python", choices=("3.11", "3.12", "3.13", "3.14"), default="3.12")
+    parser.add_argument(
+        "--python", choices=("3.11", "3.12", "3.13", "3.14", "3.15"), default="3.12"
+    )
     parser.add_argument(
         "--env-file", type=Path, help="Docker env file; never copied into reports or images"
     )
