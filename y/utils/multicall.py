@@ -123,9 +123,13 @@ async def multicall_decimals(
     return_None_on_failure: bool = True,
 ) -> list[int | None]:
 
-    addresses = tuple(map(str, addresses))
+    normalized_addresses = tuple(map(str, addresses))
+
+    async def call_decimals(address: str) -> int | None:
+        return cast(int | None, await Call(address, function="decimals()(uint256)", block_id=block))
+
     try:
-        calls = a_sync.map(Call, addresses, function="decimals()(uint256)", block_id=block)
+        calls = a_sync.map(call_decimals, normalized_addresses)
         return [decimals async for address, decimals in calls]
     except (CannotHandleRequest, InsufficientDataBytes):
         pass  # TODO investigate these
@@ -134,7 +138,10 @@ async def multicall_decimals(
 
     return list[int | None](
         await a_sync.map(
-            _decimals, addresses, block=block, return_None_on_failure=return_None_on_failure
+            _decimals,
+            normalized_addresses,
+            block=block,
+            return_None_on_failure=return_None_on_failure,
         ).values(pop=True)
     )
 

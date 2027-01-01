@@ -124,7 +124,11 @@ async def get_tvl(
     balances = await get_balances(
         token, block, skip_cache=skip_cache, _async_balance_objects=True, sync=False
     )
-    return UsdValue(await WeiBalance.value_usd.sum(balances)) if balances else None
+    return (
+        UsdValue(await WeiBalance.value_usd.map(balances).sum(pop=True, sync=False))
+        if balances
+        else None
+    )
 
 
 @a_sync.a_sync(default="sync")

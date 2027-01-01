@@ -239,9 +239,7 @@ class UniswapV3Pool(ContractBase):
         return 0
 
     @a_sync.a_sync(ram_cache_maxsize=100_000, ram_cache_ttl=60 * 60)
-    async def _check_liquidity_token_out(
-        self, token_in: AnyAddressType, block: Block
-    ) -> int | None:
+    async def _check_liquidity_token_out(self, token_in: AnyAddressType, block: Block) -> int:
         """
         Check the liquidity of the token out for a given token in.
 
@@ -250,7 +248,7 @@ class UniswapV3Pool(ContractBase):
             block: The block number to check liquidity at.
 
         Returns:
-            The liquidity of the token out, or None if not available.
+            The liquidity of the token out, or zero if not available.
 
         Examples:
             >>> pool = UniswapV3Pool(...)

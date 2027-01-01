@@ -960,10 +960,8 @@ async def _lowest_deploy_block(
     """
     from y.contracts import contract_creation_block_async
 
-    return cast(
-        Block,
-        await contract_creation_block_async.map(
-            addresses,
-            when_no_history_return_0=when_no_history_return_0,
-        ).min(sync=False),
-    )
+    block: Block = await contract_creation_block_async.map(
+        addresses,
+        when_no_history_return_0=when_no_history_return_0,
+    ).min(sync=False)
+    return block

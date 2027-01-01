@@ -16,7 +16,7 @@ from a_sync_mypy_plugin import (
     PROPERTY_DECORATOR_FULLNAMES,
     ASyncPlugin,
     _a_sync_function_hook,
-    _analyzed_callable_from_node,
+    _callable_from_node,
     _get_fullname,
     _is_async_return_type,
     _parameters_from_callable,
@@ -26,11 +26,14 @@ from a_sync_mypy_plugin import _wrap_async_class as _upstream_wrap_async_class
 from mypy.nodes import (
     ARG_NAMED,
     ARG_NAMED_OPT,
+    ARG_STAR2,
     COVARIANT,
     CallExpr,
     Decorator,
     FuncDef,
+    MemberExpr,
     NameExpr,
+    StrExpr,
     TypeInfo,
     Var,
 )
@@ -50,6 +53,7 @@ from mypy.types import (
     NoneType,
     Overloaded,
     Parameters,
+    TupleType,
     Type,
     TypeOfAny,
     TypeVarType,
@@ -98,10 +102,11 @@ def _wrap_async_class_late(ctx: ClassDefContext) -> bool:
             fn = statement.func if isinstance(statement, Decorator) else statement
             if not isinstance(fn, FuncDef) or not fn.is_async_generator:
                 continue
-            signature = _analyzed_callable_from_node(ctx, fn)
+            raw_signature = _callable_from_node(fn)
+            signature = ctx.api.anal_type(raw_signature) if raw_signature is not None else None
             method_symbol = ctx.cls.info.names.get(fn.name)
             if (
-                signature is not None
+                isinstance(signature, CallableType)
                 and method_symbol is not None
                 and isinstance(method_symbol.node, Var)
             ):
@@ -305,7 +310,8 @@ def _generator_binding_hook(ctx: MethodContext) -> Type:
     if not isinstance(result, Instance) or not ctx.arg_types or not ctx.arg_types[0]:
         return ctx.default_return_type
     if isinstance(get_proper_type(ctx.arg_types[0][0]), NoneType):
-        return result
+        # Class access returns the descriptor without binding its first argument.
+        return ctx.type
     parameters = get_proper_type(result.args[0])
     if isinstance(parameters, Parameters) and parameters.arg_names[:1] == ["self"]:
         return result.copy_modified(
@@ -355,6 +361,59 @@ def _bound_call_signature(ctx: MethodSigContext) -> CallableType:
         arg_names=[*parameters.arg_names, *(signature.arg_names[i] for i in flags)],
         variables=list(parameters.variables),
     )
+
+
+def _bound_map_signature(ctx: MethodSigContext) -> CallableType:
+    signature = ctx.default_signature
+    instance = get_proper_type(ctx.type)
+    result = get_proper_type(signature.ret_type)
+    if not isinstance(instance, Instance) or len(instance.args) != 3:
+        return signature
+    parameters = get_proper_type(instance.args[1])
+    if not isinstance(parameters, Parameters) or not parameters.arg_kinds:
+        return signature
+    if not parameters.arg_kinds[0].is_positional():
+        return signature
+    if not isinstance(result, Instance) or result.type.fullname != "a_sync.task.TaskMapping":
+        return signature
+    key = parameters.arg_types[0]
+    iterable = UnionType.make_union(
+        [
+            ctx.api.named_generic_type(name, [key])
+            for name in ("typing.Iterable", "typing.AsyncIterable")
+        ]
+    )
+    return signature.copy_modified(
+        arg_types=[iterable, *signature.arg_types[1:]],
+        ret_type=result.copy_modified(args=[key, result.args[1]]),
+    )
+
+
+def _generator_call_signature(ctx: MethodSigContext) -> CallableType:
+    signature = ctx.default_signature
+    call = ctx.context
+    if not isinstance(call, CallExpr) or not isinstance(call.callee, MemberExpr):
+        return signature
+    if (
+        call.callee.name != "map"
+        or ARG_STAR2 in call.arg_kinds
+        or any(
+            name == "yields" and (not isinstance(arg, StrExpr) or arg.value != "both")
+            for name, arg in zip(call.arg_names, call.args)
+        )
+    ):
+        return signature
+    mapping = get_proper_type(ctx.api.get_expression_type(call.callee.expr))
+    result = get_proper_type(signature.ret_type)
+    if not isinstance(mapping, Instance) or mapping.type.fullname != "a_sync.task.TaskMapping":
+        return signature
+    if not isinstance(result, Instance) or result.type.fullname != "a_sync.iter.ASyncIterator":
+        return signature
+    pair = TupleType(
+        list(mapping.args),
+        ctx.api.named_generic_type("builtins.tuple", [AnyType(TypeOfAny.special_form)]),
+    )
+    return signature.copy_modified(ret_type=result.copy_modified(args=[pair]))
 
 
 def _test_result_signature(ctx: FunctionSigContext, asynchronous: bool) -> CallableType:
@@ -463,6 +522,10 @@ class YPriceMagicPlugin(ASyncPlugin):
     def get_method_signature_hook(
         self, fullname: str
     ) -> Callable[[MethodSigContext], CallableType] | None:
+        if fullname == "a_sync.iter.ASyncGeneratorFunction.__call__":
+            return _generator_call_signature
+        if fullname == "a_sync.a_sync.method.ASyncBoundMethod.map":
+            return _bound_map_signature
         if fullname in {
             "a_sync.a_sync.method.ASyncBoundMethod.__call__",
             "a_sync.a_sync.method.ASyncBoundMethodSyncDefault.__call__",
