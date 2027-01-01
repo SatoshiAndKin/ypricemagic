@@ -24,4 +24,4 @@ jobs:
       actions: read
       contents: read
       security-events: write
-    uses: SatoshiAndKin/ypricemagic/.github/workflows/codeql-reviewed-linux.yml@7d667685660eb0b3de543d06137ed29a624ac421
+    uses: ./.github/workflows/codeql-reviewed-linux.yml

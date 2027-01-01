@@ -9,9 +9,7 @@ jobs:
   analyze:
     name: Analyze
     if: github.repository == 'SatoshiAndKin/ypricemagic'
-    runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       actions: read
