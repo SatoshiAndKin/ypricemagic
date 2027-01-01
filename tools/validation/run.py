@@ -120,7 +120,7 @@ def build(
     lock = source / f"tools/validation/dependencies-{version}.lock"
     (context / "constraints.txt").write_text(lock.read_text() if lock.is_file() else "")
     config = tomllib.loads((source / "pyproject.toml").read_text())
-    requirements = config["build-system"]["requires"] + ["setuptools<81", "setuptools-scm", "black"]
+    requirements = config["build-system"]["requires"] + ["setuptools-scm", "black"]
     (context / "requirements-build.txt").write_text("\n".join(requirements) + "\n")
     shutil.copyfile(harness / "Dockerfile", context / "Dockerfile")
     shutil.copyfile(

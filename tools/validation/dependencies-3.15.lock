@@ -97,7 +97,7 @@ requests==2.34.2
 rlp==5.0.0
 safe-pysha3==1.0.7
 semantic-version==2.10.0
-setuptools==80.10.2
+setuptools==84.1.0
 setuptools-scm==10.2.1
 sortedcontainers==2.4.0
 toolz==1.2.0
